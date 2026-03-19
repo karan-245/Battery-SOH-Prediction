@@ -1,0 +1,24 @@
+<html><body>
+<h2>SOH Advanced App</h2>
+<form method="POST">
+Cycle<input name="cycle"><br>
+Voltage<input name="voltage"><br>
+Current<input name="current"><br>
+Temp<input name="temp"><br>
+<button>Predict</button>
+</form>
+
+{% if pred %}
+<h3>SOH: {{pred}}</h3>
+{% endif %}
+
+<img src="/static/graph.png" width="400">
+
+<table border=1>
+<tr><th>Cycle</th><th>SOH</th></tr>
+{% for r in data %}
+<tr><td>{{r[0]}}</td><td>{{r[1]}}</td></tr>
+{% endfor %}
+</table>
+
+</body></html>
